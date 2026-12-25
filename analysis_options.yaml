@@ -6,6 +6,12 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - tool/**
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
 
   errors:
     # Suppress diagnostics that vary between Flutter SDK versions.
