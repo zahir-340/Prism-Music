@@ -1,5 +1,6 @@
+
 name: prism_music
-description: "Prism Music - A privacy-first, high-fidelity music streaming app with no login required."
+description: "ZHR Music - A privacy-first music streaming and offline player."
 publish_to: 'none'
 
 version: 1.1.24+172
@@ -17,22 +18,22 @@ dependencies:
   cupertino_icons: ^1.0.8
   cached_network_image: ^3.3.1
   flutter_cache_manager: ^3.3.1
-  
+
   # State Management - BLoC
   flutter_bloc: ^9.0.0
   bloc: ^9.0.0
   equatable: ^3.0.0
   rxdart: ^0.28.0
-  
+
   # Audio Player & Background Service
   just_audio: ^0.10.6
   audio_service: ^0.18.13
   video_player: ^2.11.1
-  
+
   # YouTube & Music Sources
   youtube_explode_dart: ^3.1.0
   dart_ytmusic_api: ^1.3.7
-  
+
   # Network & HTTP
   dio: ^5.7.0
   connectivity_plus: ^7.3.1
@@ -41,14 +42,14 @@ dependencies:
   crypto: ^3.0.5
   xml: ^6.6.1
   pointycastle: ^4.0.0
-  
+
   # Local Database - Hive for key-value, SQLite for queries
   hive_flutter: ^1.1.0
   hive: ^2.2.3
-  
+
   # Dependency Injection
   get_it: ^9.2.1
-  
+
   # Utils
   collection: ^1.19.1
   intl: ^0.20.2
@@ -59,16 +60,16 @@ dependencies:
   url_launcher: ^6.3.1
   package_info_plus: ^10.2.1
   device_info_plus: ^13.2.0
-  
+
   # Lyrics
   scrollable_positioned_list: ^0.3.8
-  
+
   # Downloads & File Management
   path: ^1.9.0
-  
+
   # Functional Programming
   fpdart: ^1.2.0
-  
+
   audio_session: ^0.2.4
   flutter_secure_storage: ^11.2.0
   just_audio_media_kit: ^2.1.0
@@ -83,7 +84,7 @@ dev_dependencies:
   integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  
+
   bloc_test: ^10.0.0
   mocktail: ^1.0.4
   flutter_launcher_icons: ^0.14.4
