@@ -1,35 +1,32 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/services/settings_service.dart';
 
-/// Prism's visual primitives.
-///
-/// The chrome stays quiet: flat layered surfaces, one violet accent, Inter
-/// typography. Album artwork supplies the colour; the spectrum gradient
-/// survives only in the logo mark.
+/// ZHR Music visual primitives.
 abstract final class PrismColors {
   // ── Surfaces ──────────────────────────────────────────────────────────
-  // Dark: flat layered near-blacks.
-  static const ink = Color(0xFF0A0C12); // scaffold
-  static const inkLow = Color(0xFF10131C);
-  static const inkRaised = Color(0xFF141826); // cards
-  static const inkHigh = Color(0xFF1B2032);
-  static const inkHighest = Color(0xFF232941);
+  // Dark: ZHR Music navy layers.
+  static const ink = Color(0xFF080D18);
+  static const inkLow = Color(0xFF0C1525);
+  static const inkRaised = Color(0xFF101C30);
+  static const inkHigh = Color(0xFF14243B);
+  static const inkHighest = Color(0xFF1B2F4B);
 
   // Light: warm paper.
-  static const paper = Color(0xFFF6F5F2); // scaffold
+  static const paper = Color(0xFFF6F5F2);
   static const paperLow = Color(0xFFFBFAF8);
-  static const paperRaised = Color(0xFFFFFFFF); // cards
+  static const paperRaised = Color(0xFFFFFFFF);
   static const paperHigh = Color(0xFFF0EEE9);
   static const paperHighest = Color(0xFFE7E4DD);
 
   // ── Accent ────────────────────────────────────────────────────────────
-  static const accentDark = Color(0xFF8B7BFF);
-  static const accentLight = Color(0xFF6355E8);
-  static const accentContainerDark = Color(0xFF2A224F);
-  static const accentContainerLight = Color(0xFFE7E2FF);
+  static const accentDark = Color(0xFF087BFF);
+  static const accentLight = Color(0xFF087BFF);
+  static const accentContainerDark = Color(0xFF102B50);
+  static const accentContainerLight = Color(0xFFDCEBFF);
 
-  // ── Semantic (resolved per brightness in PrismSpec) ───────────────────
+  // ── Semantic ──────────────────────────────────────────────────────────
   static const danger = Color(0xFFFF5D6C);
   static const dangerLight = Color(0xFFC4303E);
   static const successDark = Color(0xFF34C77B);
@@ -37,26 +34,26 @@ abstract final class PrismColors {
   static const warningDark = Color(0xFFFFB35C);
   static const warningLight = Color(0xFFA96400);
 
-  /// Scrim over artwork and hero imagery. Black in both themes.
+  /// Scrim over artwork and hero imagery.
   static const scrim = Color(0x8C000000);
   static const scrimHeavy = Color(0xB3000000);
 
-  /// Readable foreground on top of [scrim]. White in both themes.
+  /// Readable foreground on top of [scrim].
   static const onScrim = Color(0xFFFFFFFF);
 
-  // ── Data colours (chart provider identities; never chrome) ────────────
+  // ── Data colours ──────────────────────────────────────────────────────
   static const brandApple = Color(0xFFFA57C1);
   static const brandSpotify = Color(0xFF1DB954);
   static const brandYouTube = Color(0xFFFF5252);
   static const brandBillboard = Color(0xFFFFC53D);
   static const brandLastfm = Color(0xFFD51007);
 
-  // ── Rank medals (chart positions; data, never chrome) ─────────────────
+  // ── Rank medals ───────────────────────────────────────────────────────
   static const medalGold = Color(0xFFFFD700);
   static const medalSilver = Color(0xFFC0C0C0);
   static const medalBronze = Color(0xFFCD7F32);
 
-  // ── Data hues (chart categories; data, never chrome) ──────────────────
+  // ── Data hues ─────────────────────────────────────────────────────────
   static const dataBlue = Color(0xFF5B9CF6);
   static const dataCoral = Color(0xFFFF6B5E);
   static const dataTeal = Color(0xFF2FBF9B);
@@ -66,7 +63,6 @@ abstract final class PrismColors {
   static const dataOrange = Color(0xFFFF9A4D);
   static const dataSlate = Color(0xFF8FA1B3);
 
-  /// Stable hue pick for data items without an assigned colour.
   static const dataHues = [
     dataBlue,
     dataCoral,
@@ -85,13 +81,11 @@ abstract final class PrismColors {
     colors: [Color(0xFF62E8FF), Color(0xFFA978FF), Color(0xFFFF5CC8)],
   );
 
-  /// Readable glyph/label colour on top of [background] (accent fills,
-  /// badges, banners). Switches at the luminance where white stops meeting
-  /// WCAG AA (4.5:1), so both branches clear it: white up to 0.17,
-  /// near-black above.
-  static Color onColor(Color background) => background.computeLuminance() > 0.17
-      ? const Color(0xFF050608)
-      : const Color(0xFFFFFFFF);
+  /// Readable glyph/label colour on top of [background].
+  static Color onColor(Color background) =>
+      background.computeLuminance() > 0.17
+          ? const Color(0xFF050608)
+          : const Color(0xFFFFFFFF);
 }
 
 /// Theme-extension tokens consumed by widgets via `context.prismSpec`.
@@ -112,38 +106,17 @@ class PrismSpec extends ThemeExtension<PrismSpec> {
     this.blurSigma = 20.0,
   });
 
-  /// The single app accent.
   final Color accent;
-
-  /// Low-emphasis accent fill (selected chips, now-playing tint).
   final Color accentSoft;
-
-  /// Readable text/icon colour on top of [accent] fills.
   final Color onAccent;
-
-  /// Positive semantic colour (downloads verified, health OK).
   final Color success;
-
-  /// Caution semantic colour (stream degradation, storage pressure).
   final Color warning;
-
-  /// Skeleton loading blocks.
   final Color skeletonBase;
   final Color skeletonHighlight;
-
-  /// Hairline borders on quiet cards.
   final Color hairline;
-
-  /// Scrim over imagery.
   final Color scrim;
-
-  /// Frosted translucent fill for floating docks, pills, and mini-player.
   final Color glassFill;
-
-  /// Specular top-edge highlight on liquid-glass surfaces.
   final Color glassHighlight;
-
-  /// Backdrop blur sigma (0.0 when reduced transparency is desired).
   final double blurSigma;
 
   static PrismSpec of(BuildContext context) {
@@ -151,8 +124,6 @@ class PrismSpec extends ThemeExtension<PrismSpec> {
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final resolved = theme.extension<PrismSpec>() ??
-        // Bare MaterialApps (widget-test harnesses, embedders) mount without
-        // the app theme; derive a quiet default instead of crashing.
         PrismSpec(
           accent: scheme.primary,
           accentSoft: scheme.primary.withValues(alpha: 0.12),
@@ -168,6 +139,7 @@ class PrismSpec extends ThemeExtension<PrismSpec> {
           glassHighlight: Colors.white.withValues(alpha: isDark ? 0.14 : 0.72),
           blurSigma: 20.0,
         );
+
     final highContrast = MediaQuery.maybeHighContrastOf(context) ?? false;
     if (highContrast) {
       return resolved.copyWith(
@@ -232,10 +204,9 @@ class PrismSpec extends ThemeExtension<PrismSpec> {
     );
   }
 
-  static double lerpDouble(double a, double b, double t) => a + (b - a) * t;
+  static double lerpDouble(double a, double b, double t) =>
+      a + (b - a) * t;
 
-  /// Value equality. ThemeData compares its extensions, so without this a
-  /// rebuilt theme never equals the last one and AnimatedTheme re-runs.
   @override
   bool operator ==(Object other) =>
       other is PrismSpec &&
@@ -287,10 +258,7 @@ abstract final class PrismSpacing {
   static const xxl = 24.0;
   static const xxxl = 32.0;
 
-  /// Horizontal page gutter. Every scrollable page edge uses this.
   static const gutter = 20.0;
-
-  /// Gap between cards inside a horizontal rail.
   static const railGap = 12.0;
 }
 
@@ -304,8 +272,7 @@ abstract final class PrismRadius {
   static const pill = 999.0;
 }
 
-/// Icon size scale. Inline badges use [xs], row and bar icons [sm]/[md],
-/// hero and empty-state icons [lg]/[xl].
+/// Icon size scale.
 abstract final class PrismIconSize {
   static const xs = 14.0;
   static const sm = 16.0;
@@ -317,23 +284,18 @@ abstract final class PrismIconSize {
 
 /// Text roles the Material theme has no slot for.
 abstract final class PrismText {
-  /// Label for all-caps eyebrows ("NOW PLAYING"). Caps always ship with
-  /// tracking; uppercasing is the caller's job.
   static TextStyle? overline(BuildContext context) =>
       Theme.of(context).textTheme.labelMedium?.copyWith(
             letterSpacing: 0.8,
             fontWeight: FontWeight.w600,
           );
 
-  /// [style] with tabular figures, so times, ranks and bitrates line up.
   static TextStyle? tabular(TextStyle? style) => style?.copyWith(
         fontFeatures: const [FontFeature.tabularFigures()],
       );
 }
 
-/// Vinyl turntable hardware — physical-object colours that stay fixed
-/// across themes: the disc, platter, tonearm and brass details are what
-/// they are, whatever the chrome looks like.
+/// Vinyl turntable hardware.
 abstract final class VinylHardware {
   static const platter = Color(0xFF161619);
   static const platterShadow = Color(0x8C000000);
@@ -368,9 +330,9 @@ abstract final class PrismMotion {
   static const slow = Duration(milliseconds: 320);
   static const curve = Curves.easeOutCubic;
 
-  /// Returns true if either the system or user setting requests reduced motion.
   static bool isReducedMotion(BuildContext context) {
-    final systemDisabled = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final systemDisabled =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     bool userDisabled = false;
     try {
       userDisabled = SettingsService.instance.reducedMotionMode;
@@ -378,7 +340,6 @@ abstract final class PrismMotion {
     return systemDisabled || userDisabled;
   }
 
-  /// Returns Duration.zero if the user has requested reduced motion.
   static Duration duration(BuildContext context, Duration standard) {
     return isReducedMotion(context) ? Duration.zero : standard;
   }
