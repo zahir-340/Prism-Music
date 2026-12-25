@@ -1,3 +1,4 @@
+
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
@@ -11,6 +12,15 @@ import '../../theme/prism_theme.dart';
 /// 4.5; dark goes higher so the accent still separates from raised cards.
 const _kAccentContrastDark = 6.0;
 const _kAccentContrastLight = 4.7;
+
+// ZHR Music brand palette
+const _zhrBlue = Color(0xFF087BFF);
+const _zhrCyan = Color(0xFF39C8FF);
+const _zhrNavy = Color(0xFF080D18);
+const _zhrNavyLow = Color(0xFF0C1525);
+const _zhrCard = Color(0xFF101C30);
+const _zhrCardHigh = Color(0xFF14243B);
+const _zhrCardHighest = Color(0xFF1B2F4B);
 
 /// Represents the complete theme state
 class ThemeState extends Equatable {
@@ -38,8 +48,8 @@ class ThemeState extends Equatable {
   const ThemeState({
     this.themeMode = ThemeMode.system,
     this.isDynamicColorEnabled = true,
-    this.primaryColor = PrismColors.accentDark,
-    this.defaultPrimaryColor = PrismColors.accentDark,
+    this.primaryColor = _zhrBlue,
+    this.defaultPrimaryColor = _zhrBlue,
     this.layoutMode = LayoutMode.list,
     this.isExtractingColor = false,
     this.lookPresetId,
@@ -86,9 +96,7 @@ class ThemeState extends Equatable {
           : const Color(0xFF111318);
     }
     if (primaryColor == defaultPrimaryColor) {
-      return brightness == Brightness.dark
-          ? PrismColors.accentDark
-          : PrismColors.accentLight;
+      return brightness == Brightness.dark ? _zhrBlue : _zhrCyan;
     }
     return _tonedAccent(primaryColor, brightness);
   }
@@ -103,7 +111,7 @@ class ThemeState extends Equatable {
   static Color _tonedAccent(Color seed, Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     final surface =
-        (isDark ? PrismColors.ink : PrismColors.paper).computeLuminance();
+        (isDark ? _zhrNavy : PrismColors.paper).computeLuminance();
     final contrast = isDark ? _kAccentContrastDark : _kAccentContrastLight;
     final target = isDark
         ? contrast * (surface + 0.05) - 0.05
@@ -112,7 +120,7 @@ class ThemeState extends Equatable {
     final base = HSLColor.fromColor(seed);
     // A near-grey seed has no meaningful hue; borrow the brand's.
     final hue = base.saturation < 0.08
-        ? HSLColor.fromColor(PrismColors.accentDark).hue
+        ? HSLColor.fromColor(_zhrBlue).hue
         : base.hue;
     final hsl = base
         .withHue(hue)
@@ -146,7 +154,7 @@ class ThemeState extends Equatable {
     final accent = _accentFor(brightness, preset);
     final surface = isPureBlack
         ? const Color(0xFF000000)
-        : (isDark ? PrismColors.ink : PrismColors.paper);
+        : (isDark ? _zhrNavy : PrismColors.paper);
     final onSurface = isDark
         ? const Color(0xFFF3F4F9)
         : const Color(0xFF171922);
@@ -154,7 +162,7 @@ class ThemeState extends Equatable {
     final onAccent = PrismColors.onColor(accent);
     final errorColor = isDark ? PrismColors.danger : PrismColors.dangerLight;
     final primaryContainer = Color.lerp(
-      isDark ? PrismColors.inkRaised : PrismColors.paperRaised,
+      isDark ? _zhrCard : PrismColors.paperRaised,
       accent,
       isDark ? 0.22 : 0.14,
     )!;
@@ -167,15 +175,13 @@ class ThemeState extends Equatable {
       brightness: brightness,
       primary: accent,
       onPrimary: onAccent,
-      // Containers follow the accent, so an amber track never sits in a
-      // violet container.
       primaryContainer: primaryContainer,
       onPrimaryContainer: onPrimaryContainer,
       secondary: accent.withValues(alpha: .55),
       onSecondary: onAccent,
       secondaryContainer: isPureBlack
           ? const Color(0xFF181820)
-          : (isDark ? PrismColors.inkHigh : PrismColors.paperHigh),
+          : (isDark ? _zhrCardHigh : PrismColors.paperHigh),
       onSecondaryContainer: onSurface,
       tertiary: accent,
       onTertiary: onAccent,
@@ -191,15 +197,15 @@ class ThemeState extends Equatable {
           : (isDark ? const Color(0xFF07080D) : Colors.white),
       surfaceContainerLow: isPureBlack
           ? const Color(0xFF08080C)
-          : (isDark ? PrismColors.inkLow : PrismColors.paperLow),
+          : (isDark ? _zhrNavyLow : PrismColors.paperLow),
       surfaceContainer: isPureBlack
           ? const Color(0xFF101016)
-          : (isDark ? PrismColors.inkRaised : PrismColors.paperRaised),
+          : (isDark ? _zhrCard : PrismColors.paperRaised),
       surfaceContainerHigh: isPureBlack
           ? const Color(0xFF181820)
-          : (isDark ? PrismColors.inkHigh : PrismColors.paperHigh),
+          : (isDark ? _zhrCardHigh : PrismColors.paperHigh),
       surfaceContainerHighest: isDark
-          ? PrismColors.inkHighest
+          ? _zhrCardHighest
           : PrismColors.paperHighest,
       outline: isDark
           ? const Color(0xFF3A415A)
@@ -232,9 +238,6 @@ class ThemeState extends Equatable {
 
     final textTheme = baseTextTheme
         .copyWith(
-          // One scale, three weights (400 read / 500-600 emphasize /
-          // 700 announce). Tracking follows size: negative on display,
-          // neutral on body, positive on small labels and caps.
           displayLarge: baseTextTheme.displayLarge?.copyWith(
             fontSize: 44,
             height: 1.1,
@@ -335,14 +338,14 @@ class ThemeState extends Equatable {
       success: isDark ? PrismColors.successDark : PrismColors.successLight,
       warning: isDark ? PrismColors.warningDark : PrismColors.warningLight,
       skeletonBase: isDark
-          ? PrismColors.inkHigh
+          ? _zhrCardHigh
           : PrismColors.paperHigh,
       skeletonHighlight: isDark
-          ? PrismColors.inkHighest
+          ? _zhrCardHighest
           : PrismColors.paperHighest,
       hairline: scheme.outlineVariant,
       scrim: PrismColors.scrim,
-      glassFill: (isDark ? PrismColors.inkRaised : PrismColors.paperRaised)
+      glassFill: (isDark ? _zhrCard : PrismColors.paperRaised)
           .withValues(alpha: preset?.glassOpacity ?? (isDark ? 0.72 : 0.84)),
       glassHighlight: Colors.white.withValues(alpha: isDark ? 0.14 : 0.75),
       blurSigma: preset?.blurSigma ?? 20.0,
@@ -404,7 +407,6 @@ class ThemeState extends Equatable {
         backgroundColor: scheme.surfaceContainerHigh.withValues(alpha: 0.45),
         selectedColor: spec.accentSoft,
         checkmarkColor: scheme.primary,
-        // Pills. A chip row scrolls on one line; it never wraps.
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(PrismRadius.pill),
         ),
