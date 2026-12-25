@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide RepeatMode;
@@ -145,10 +146,10 @@ Future<void> _initializeBackgroundServices() async {
         config: const AudioServiceConfig(
           androidNotificationChannelId:
               'com.prismmusic.app.channel.audio.playback.v2',
-          androidNotificationChannelName: 'Prism Music',
+          androidNotificationChannelName: 'ZHR Music',
           androidNotificationChannelDescription:
-              'Now-playing controls and media session for Prism Music',
-          notificationColor: Color(0xFF8B7BFF),
+              'Now-playing controls and media session for ZHR Music',
+          notificationColor: Color(0xFF087BFF),
           androidNotificationIcon: 'drawable/ic_notification',
           androidNotificationOngoing: false,
           androidStopForegroundOnPause: true,
@@ -208,13 +209,13 @@ class StartupErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Prism Music Recovery',
+      title: 'ZHR Music Recovery',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark(useMaterial3: true).copyWith(
-        scaffoldBackgroundColor: const Color(0xFF0D0D12),
+        scaffoldBackgroundColor: const Color(0xFF080D18),
         colorScheme: const ColorScheme.dark(
-          primary: Color(0xFF8B7BFF),
-          surface: Color(0xFF181822),
+          primary: Color(0xFF087BFF),
+          surface: Color(0xFF101C30),
         ),
       ),
       home: Scaffold(
@@ -232,7 +233,7 @@ class StartupErrorApp extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'Prism Music Startup Issue',
+                  'ZHR Music Startup Issue',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
@@ -254,9 +255,9 @@ class StartupErrorApp extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF181822),
+                    color: const Color(0xFF101C30),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFF2E2E3E)),
+                    border: Border.all(color: const Color(0xFF1D3552)),
                   ),
                   child: Text(
                     errorMessage,
@@ -282,7 +283,7 @@ class StartupErrorApp extends StatelessWidget {
                     icon: const Icon(Icons.refresh_rounded),
                     label: const Text('Retry Startup'),
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF8B7BFF),
+                      backgroundColor: const Color(0xFF087BFF),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                     ),
@@ -330,7 +331,7 @@ class PrismMusicApp extends StatelessWidget {
           builder: (context, themeState) {
             final currentLang = SettingsService.instance.appLanguage;
             return MaterialApp(
-              title: 'Prism Music',
+              title: 'ZHR Music',
               debugShowCheckedModeBanner: false,
               locale: Locale(currentLang),
               supportedLocales: PrismLocalizations.supportedLocales,
