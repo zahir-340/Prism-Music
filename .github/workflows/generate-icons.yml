@@ -4,6 +4,9 @@ name: Generate ZHR Music Icons
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   generate-icons:
     runs-on: ubuntu-latest
@@ -28,3 +31,8 @@ jobs:
 
       - name: Generate app icons
         run: dart run flutter_launcher_icons
+
+      - name: Save generated icons
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Generate ZHR Music launcher icons"
